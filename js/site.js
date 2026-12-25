@@ -24,32 +24,21 @@ menu.querySelectorAll('a').forEach((a) => {
   if (secao) naTela.observe(secao);
 });
 
-/* ---------- Pedido e letras do topo ----------
+/* ---------- Letras do topo e pedido ----------
    Sabores, tamanhos e WhatsApp vêm do HTML: edite em ferramentas/gerar.py. */
 const sabores = [...document.querySelectorAll('[name=sabor]')];
 if (sabores.length) {
   const caixa = $('#letras'), poster = caixa.querySelector('img');
   const bolas = document.querySelectorAll('.bolas button');
-  const enviar = $('#enviar'), zap = enviar.href.split('?')[0];
-  let massa = null;
+  let massa = null, letra = 0;
 
-  const atualizar = () => {
-    const s = sabores.find((r) => r.checked).dataset;
-    const i = sabores.findIndex((r) => r.checked);
-    const tam = $('[name=tamanho]:checked').value;
-    const cores = document.documentElement.style;
-    cores.setProperty('--sabor-a', s.a);
-    cores.setProperty('--sabor-b', s.b);
+  const pintar = (i) => {
+    letra = i;
     bolas.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
-    $('#prova-nome').textContent = s.nome;
-    $('#c-nome').textContent = s.nome;
-    $('#c-texto').textContent = s.texto;
-    enviar.href = `${zap}?text=${encodeURIComponent(`Olá! Quero pedir sorvete de ${s.nome}, ${tam}. Tem disponível? Qual o valor?`)}`;
-    if (massa && massa.sabor !== i) { massa.sabor = i; massa.trocar(s); }
+    $('#prova-nome').textContent = sabores[i].dataset.nome;
+    massa?.trocar(sabores[i].dataset);
   };
-  $('#pedido').addEventListener('change', atualizar);
-  bolas.forEach((b, i) => { b.onclick = () => { sabores[i].checked = true; atualizar(); }; });
-  atualizar();
+  bolas.forEach((b, i) => { b.onclick = () => pintar(i); });
 
   /* Sem WebGL ou sem massa.js, fica a imagem pronta das letras. */
   const relevo = new Image();
@@ -59,20 +48,100 @@ if (sabores.length) {
     caixa.append(canvas);
     massa = criarMassa(canvas, relevo);
     if (!massa) { canvas.remove(); return; }
-    atualizar();
+    pintar(letra);
     poster.style.visibility = 'hidden';
     canvas.addEventListener('webglcontextlost', () => { massa = null; poster.style.visibility = ''; });
     setTimeout(() => massa?.mostrar(), 700);
   };
   relevo.src = 'img/relevo.webp';
 
-  /* Botão fixo do celular: some onde já existe botão de pedido. */
+  /* Cada cuba marcada vira uma linha, com tamanho e quantidade próprios. */
+  const enviar = $('#enviar'), zap = enviar.href.split('?')[0], semItens = enviar.href;
+  const lista = $('#itens'), total = $('#c-total'), aviso = total.textContent, fixo = $('#fixo');
+  const MAX = 50;
+  let unidades = 0;
+
+  function resumir() {
+    const itens = [...lista.children].map((li) => ({
+      nome: li.dataset.nome,
+      tam: li.querySelector('input:checked').value,
+      n: +li.querySelector('output').value,
+    }));
+    unidades = itens.reduce((s, x) => s + x.n, 0);
+    total.textContent = !unidades ? aviso
+      : `${itens.length} ${itens.length > 1 ? 'sabores' : 'sabor'}, ${unidades} ${unidades > 1 ? 'unidades' : 'unidade'}`;
+    enviar.href = !unidades ? semItens
+      : `${zap}?text=${encodeURIComponent(`Olá! Quero pedir:\n${itens.map((x) => `- ${x.n}x ${x.nome}, ${x.tam}`).join('\n')}\nTem disponível? Qual o valor total?`)}`;
+    fixo.textContent = unidades ? `Ver pedido (${unidades})` : 'Montar pedido';
+    fixo.hash = unidades ? 'comanda' : 'pedido';
+    mostrarFixo();
+  }
+  function incluir(cuba) {
+    const { nome, texto, a, b } = cuba.dataset;
+    const li = $('#item').content.firstElementChild.cloneNode(true);
+    const q = (s) => li.querySelector(s);
+    li.dataset.nome = nome;
+    li.dataset.sabor = cuba.value;
+    li.style.setProperty('--sabor-a', a);
+    li.style.setProperty('--sabor-b', b);
+    q('strong').textContent = nome;
+    q('small').textContent = texto;
+    q('legend').textContent = `Tamanho de ${nome}`;
+    q('.qtd').setAttribute('aria-label', `Quantidade de ${nome}`);
+    q('.tirar').setAttribute('aria-label', `Tirar ${nome} do pedido`);
+    const desenhar = () => {
+      const r = q('input:checked');
+      q('.des').replaceChildren(r.parentElement.querySelector('template').content.cloneNode(true));
+      q('.des').style.setProperty('--h', `${r.dataset.h}rem`);
+    };
+    li.querySelectorAll('input').forEach((r) => { r.name = `tamanho-${cuba.value}`; });
+    li.addEventListener('change', () => { desenhar(); resumir(); });
+    const somar = (d) => {
+      const n = Math.min(MAX, Math.max(1, +q('output').value + d));
+      q('output').value = n;
+      q('.menos').setAttribute('aria-disabled', n === 1);
+      q('.mais').setAttribute('aria-disabled', n === MAX);
+      resumir();
+    };
+    q('.menos').onclick = () => somar(-1);
+    q('.mais').onclick = () => somar(1);
+    q('.tirar').onclick = () => {
+      const vizinho = li.nextElementSibling || li.previousElementSibling;
+      cuba.checked = false;
+      li.remove();
+      resumir();
+      (vizinho?.querySelector('.tirar') || cuba).focus({ preventScroll: true });
+    };
+    q('.menos').setAttribute('aria-disabled', true);
+    desenhar();
+    lista.append(li);
+  }
+  sabores.forEach((cuba, i) => {
+    cuba.addEventListener('change', () => {
+      if (cuba.checked) { incluir(cuba); pintar(i); }
+      else lista.querySelector(`[data-sabor="${cuba.value}"]`).remove();
+      resumir();
+    });
+  });
+
+  /* Botão fixo do celular: some onde já existe botão de pedido.
+     Durante a escolha das cubas, leva ao pedido que já tem itens. */
   const visiveis = new Set();
+  function mostrarFixo() {
+    const v = (s) => visiveis.has($(s));
+    fixo.hidden = v('.abertura') || v('.volume') || v('.onde') || v('.rodape') || v('.comanda') || (v('.freezer') && !unidades);
+  }
   const olho = new IntersectionObserver((itens) => {
     itens.forEach((e) => visiveis[e.isIntersecting ? 'add' : 'delete'](e.target));
-    $('#fixo').hidden = visiveis.size > 0;
+    mostrarFixo();
   });
-  ['.abertura', '.pedido', '.volume', '.onde', '.rodape'].forEach((s) => olho.observe($(s)));
+  /* o pedido só conta quando já subiu até o meio da tela */
+  const meio = new IntersectionObserver((itens) => {
+    visiveis[itens.at(-1).isIntersecting ? 'add' : 'delete']($('.comanda'));
+    mostrarFixo();
+  }, { rootMargin: '0px 0px -55%' });
+  meio.observe($('.comanda'));
+  ['.abertura', '.freezer', '.volume', '.onde', '.rodape'].forEach((s) => olho.observe($(s)));
 }
 
 /* ---------- Consentimento (LGPD) ----------

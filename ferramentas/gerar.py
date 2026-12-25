@@ -8,6 +8,7 @@ P=str(Path(__file__).resolve().parent.parent)+'/'
 WHATSAPP='5567992075203'
 ANOTA='https://pedido.anota.ai/loja/facci-sorvetes-e-aai'
 SITE='https://facci-sorvetes.vercel.app'
+FRASE='Sorvete com calda até o fundo do pote'   # título do topo
 # nome, descrição, cor da massa, cor da calda, cor dos pedaços (ou '').
 # Mudou sabor ou cor? Rode também: node ferramentas/texturas.js
 SABORES=[
@@ -20,15 +21,14 @@ SABORES=[
  ('Biscoito com Chocolate','Massa clara com biscoito de chocolate.','#f4efe8','#4a2a1d','#211715'),
  ('Abacaxi','Com pedacinhos da fruta.','#fdf4cf','#e0a92c',''),
 ]
-# rótulo, texto do pedido, observação, altura do desenho em rem, é caixa?
-TAMANHOS=[('1 L','pote de 1 litro','Pote',2.5,0),('1,5 L','pote premium de 1,5 litro','Premium',2.9,0),('2 L','pote de 2 litros','Pote',3.25,0),('5 L','caixa de 5 litros','Encomenda',4.2,1),('10 L','caixa de 10 litros','Encomenda',5.25,1)]
+# rótulo, texto do pedido, altura do desenho em rem, é caixa?
+TAMANHOS=[('1 L','pote de 1 litro',2.2,0),('1,5 L','pote premium de 1,5 litro',2.5,0),('2 L','pote de 2 litros',2.8,0),('5 L','caixa de 5 litros',3.2,1),('10 L','caixa de 10 litros',3.8,1)]
 # nome, cor do picolé, cor do texto
 PICOLES=[('Morango','#ff8f8a','#3d0a27'),('Uva','#5b2a91','#fff'),('Limão','#b7dd5b','#3d0a27'),('Coco','#ffffff','#3d0a27'),('Milho verde','#ffd84d','#3d0a27'),('Groselha','#7d0b28','#fff'),('Chocolate branco','#fff1cf','#3d0a27'),('Leite condensado','#ffe3a6','#3d0a27'),('Pinta Língua','#1a5fc4','#fff')]
 # --------------------------------
 
 D='Fabricação própria de sorvetes, picolés e açaí no bairro Pioneiros, em Campo Grande (MS). Massa à base de leite em pó. Peça pelo WhatsApp ou delivery.'
 zap=lambda t:f'https://wa.me/{WHATSAPP}?text={quote(t)}'
-pedir=lambda s,t:zap(f'Olá! Quero pedir sorvete de {s}, {t}. Tem disponível? Qual o valor?')
 NOVA='target="_blank" rel="noopener"'
 def head(t,d,x=''): return f'''<!DOCTYPE html>
 <html lang="pt-BR">
@@ -105,8 +105,8 @@ ld=json.dumps({"@context":"https://schema.org","@type":"IceCreamShop","name":"Fa
 POTE='<svg viewBox="0 0 100 104" aria-hidden="true"><path class="m" d="M10 16h80l-9 78q-1 8-9 8H28q-8 0-9-8z"/><path class="c" d="M12 34q14-10 26 2t24 2 26-6l-2 14q-12 8-24-2t-25 2-23-2zM16 68q16-8 28 2t38-4l-2 14q-20 8-34-1t-28 1z"/><path class="v" d="M10 16h80l-9 78q-1 8-9 8H28q-8 0-9-8z"/><ellipse class="m" cx="50" cy="14" rx="42" ry="11"/><path class="c" d="M28 14q10-8 22-3t20 2q-6 9-18 6t-24-5z"/><ellipse class="v" cx="50" cy="14" rx="42" ry="11"/></svg>'
 CAIXA='<svg viewBox="0 0 100 104" aria-hidden="true"><path class="m" d="M8 22q10-14 26-8t30-4 28 12z"/><path class="c" d="M24 18q14-8 26-1t26-1l-4 7H28z"/><path class="x" d="M6 22h88v74q0 6-6 6H12q-6 0-6-6z"/><path class="a" d="M6 22h88v9H6z"/><circle class="m" cx="39" cy="57" r="11"/><circle class="c" cx="61" cy="57" r="11"/><circle class="m" cx="50" cy="46" r="11"/><path class="a" d="M22 74h56v13H22z"/></svg>'
 bolas='\n'.join(f'        <button type="button" data-sabor="{i}" aria-label="{s[0]}" aria-pressed="{"false" if i else "true"}"><img src="/img/cubas/{i}.webp" width="640" height="480" alt=""></button>' for i,s in enumerate(SABORES))
-cubas='\n'.join(f'        <label class="cuba"><input type="radio" name="sabor" value="{i}"{"" if i else " checked"} data-nome="{s[0]}" data-texto="{s[1]}" data-a="{s[2]}" data-b="{s[3]}" data-p="{s[4]}"><span class="gelo"><img src="/img/cubas/{i}.webp" width="640" height="480" loading="lazy" alt=""></span><span class="placa">{s[0]}</span></label>' for i,s in enumerate(SABORES))
-tams='\n'.join(f'          <label><input type="radio" name="tamanho" value="{v}"{"" if i else " checked"}><span class="tam"><span class="des" style="--h:{h}rem">{CAIXA if cx else POTE}</span><strong>{n}</strong><small>{o}</small></span></label>' for i,(n,v,o,h,cx) in enumerate(TAMANHOS))
+cubas='\n'.join(f'        <label class="cuba"><input type="checkbox" name="sabor" value="{i}" autocomplete="off" data-nome="{s[0]}" data-texto="{s[1]}" data-a="{s[2]}" data-b="{s[3]}" data-p="{s[4]}"><span class="gelo"><img src="/img/cubas/{i}.webp" width="640" height="480" loading="lazy" alt=""></span><span class="placa">{s[0]}</span></label>' for i,s in enumerate(SABORES))
+tams='\n'.join(f'            <label><input type="radio" value="{v}" data-h="{h}"{"" if i else " checked"}><span>{n}</span><template>{CAIXA if cx else POTE}</template></label>' for i,(n,v,h,cx) in enumerate(TAMANHOS))
 palitos='\n'.join(f'      <li style="--cor:{c};--txt:{x}"><span>{n}</span></li>' for n,c,x in PICOLES)
 frase=' '.join(f'<span>{w}</span>' for w in 'A calda entra mesclada: aparece na lateral e no fundo do pote, não só por cima.'.split())
 idx=head('Facci Sorvetes | Sorvete de fabricação própria em Campo Grande, MS',D,f'''<link rel="preload" href="/img/letras.webp" as="image" type="image/webp">
@@ -125,9 +125,9 @@ idx=head('Facci Sorvetes | Sorvete de fabricação própria em Campo Grande, MS'
   <section class="abertura">
     <div class="letras" id="letras" aria-hidden="true"><img src="/img/letras.webp" width="1536" height="622" alt="" fetchpriority="high"></div>
     <div class="frente">
-      <h1>Sorvete à base de leite, feito no Pioneiros</h1>
+      <h1>{FRASE}</h1>
       <div>
-        <p>Fabricação própria em Campo Grande, com leite em pó na massa em vez de gordura vegetal.</p>
+        <p>Fabricação própria no Pioneiros, em Campo Grande, com leite em pó na massa em vez de gordura vegetal.</p>
         <div class="acoes">
           <a class="botao" href="#pedido">Montar pedido</a>
           <a class="botao vazado" href="{ANOTA}" {NOVA}>Ver cardápio</a>
@@ -145,27 +145,31 @@ idx=head('Facci Sorvetes | Sorvete de fabricação própria em Campo Grande, MS'
   <section class="secao pedido" id="pedido">
     <div class="titulo">
       <h2>Monte o seu pedido</h2>
-      <p>Escolha a cuba e o tamanho. O WhatsApp abre com a mensagem pronta, e lá confirmamos valor, disponibilidade e entrega.</p>
+      <p>Escolha um ou mais sabores, com o tamanho e a quantidade de cada um. O WhatsApp abre com a lista pronta, e lá confirmamos valor, disponibilidade e entrega.</p>
     </div>
     <div class="balcao">
       <fieldset class="freezer">
-        <legend>Sabor</legend>
+        <legend>Marque quantos sabores quiser</legend>
         <div class="cubas">
 {cubas}
         </div>
       </fieldset>
-      <div class="comanda">
-        <h3 id="c-nome">{SABORES[0][0]}</h3>
-        <p id="c-texto">{SABORES[0][1]}</p>
-        <fieldset>
-          <legend>Tamanho</legend>
-          <div class="tamanhos">
-{tams}
-          </div>
-        </fieldset>
-        <a class="botao" id="enviar" href="{pedir(SABORES[0][0],TAMANHOS[0][1])}" {NOVA}>Pedir no WhatsApp</a>
+      <div class="comanda" id="comanda">
+        <h3>Seu pedido</h3>
+        <p id="c-total" role="status">Toque nas cubas para escolher os sabores.</p>
+        <ul class="itens" id="itens"></ul>
+        <a class="botao" id="enviar" href="{zap('Olá! Quero fazer um pedido.')}" {NOVA}>Pedir no WhatsApp</a>
         <p class="nota">Caixas de 5 e 10 litros são feitas sob encomenda. Mais sabores, açaí e copos montados no <a href="{ANOTA}" {NOVA}>cardápio de delivery</a>.</p>
       </div>
+      <template id="item">
+        <li>
+          <div class="linha"><span class="des"></span><div><strong></strong><small></small></div><button type="button" class="tirar"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+          <fieldset class="tams"><legend class="oculto"></legend>
+{tams}
+          </fieldset>
+          <div class="qtd" role="group"><span aria-hidden="true">Quantidade</span><button type="button" class="menos" aria-label="Diminuir">&minus;</button><output>1</output><button type="button" class="mais" aria-label="Aumentar">+</button></div>
+        </li>
+      </template>
     </div>
   </section>
 
@@ -227,7 +231,7 @@ idx=head('Facci Sorvetes | Sorvete de fabricação própria em Campo Grande, MS'
       <details><summary>Vocês entregam?</summary><p>Sim. Peça pelo WhatsApp ou pelo cardápio de delivery. A taxa e o prazo dependem do seu endereço e são informados antes de você confirmar.</p></details>
       <details><summary>Preciso encomendar as caixas de 5 e 10 litros?</summary><p>Sim, as caixas são feitas sob encomenda. Chame no WhatsApp com a data em mente para combinarmos o prazo.</p></details>
       <details><summary>Tem sorvete sem leite?</summary><p>Os sorvetes de massa levam leite. Se você tem alergia ou intolerância, fale com a gente antes de pedir para confirmar os ingredientes.</p></details>
-      <details><summary>Onde vejo os preços?</summary><p>No cardápio de delivery ou na conversa pelo WhatsApp, onde confirmamos o valor do sabor e do tamanho que você escolheu.</p></details>
+      <details><summary>Onde vejo os preços?</summary><p>No cardápio de delivery ou na conversa pelo WhatsApp, onde confirmamos o valor dos sabores e tamanhos que você escolheu.</p></details>
     </div>
   </section>
 
@@ -247,8 +251,8 @@ idx=head('Facci Sorvetes | Sorvete de fabricação própria em Campo Grande, MS'
       <button type="button" class="botao vazado" id="ver-mapa">Aceitar e ver o mapa</button>
     </div>
   </section>
+  <a class="botao fixo" id="fixo" href="#pedido" hidden>Montar pedido</a>
 </main>
-<a class="botao fixo" id="fixo" href="#pedido" hidden>Montar pedido</a>
 '''+FOOT
 open(P+'index.html','w').write(idx)
 def legal(slug,t,d,body):
@@ -263,7 +267,7 @@ legal('privacidade','Política de Privacidade','Como a Facci Sorvetes trata dado
 <p>Esta política explica como a Facci Sorvetes (<mark>[razão social]</mark>, CNPJ <mark>[preencher]</mark>) trata dados pessoais, conforme a Lei nº 13.709/2018 (LGPD).</p>
 <h2>Dados que tratamos e para quê</h2>
 <ul>
-<li><strong>Neste site:</strong> não há cadastro nem formulário com dados pessoais. O sabor e o tamanho escolhidos só entram no texto da mensagem que você decide enviar.</li>
+<li><strong>Neste site:</strong> não há cadastro nem formulário com dados pessoais. Os sabores, tamanhos e quantidades escolhidos só entram no texto da mensagem que você decide enviar.</li>
 <li><strong>No WhatsApp:</strong> nome, telefone, endereço de entrega e conteúdo da conversa, para atender, produzir e entregar o pedido.</li>
 <li><strong>No delivery (Anota AI):</strong> os dados pedidos naquela plataforma, para processar o pedido.</li>
 <li><strong>Dados técnicos:</strong> o serviço de hospedagem pode registrar endereço IP, data e hora do acesso, por segurança.</li>

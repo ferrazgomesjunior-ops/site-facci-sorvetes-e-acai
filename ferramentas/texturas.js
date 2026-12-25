@@ -24,7 +24,7 @@ const uri = (p, t) => `data:${t};base64,${ler(p).toString('base64')}`;
   const letras = await tirar(1536, 622, sabores[0], 0, uri('img/relevo.webp', 'image/webp'));
   salvar('img/letras.webp', letras);
   await pg.setViewportSize({ width: 1200, height: 630 });
-  await pg.setContent(`<style>@font-face{font-family:B;src:url(${uri('fonts/bagel.woff2', 'font/woff2')})}</style><body style="margin:0;background:#8fdfea;color:#3d0a27;font:52px/1.1 B;text-align:center"><img src="${letras}" style="width:1060px;margin:42px 0 26px"><div>Sorvete à base de leite, feito no Pioneiros</div></body>`);
+  await pg.setContent(`<style>@font-face{font-family:B;src:url(${uri('fonts/bagel.woff2', 'font/woff2')})}</style><body style="margin:0;background:#8fdfea;color:#3d0a27;font:52px/1.1 B;text-align:center"><img src="${letras}" style="width:1060px;margin:42px 0 26px"><div>${ler('index.html').toString().match(/<h1>(.*?)<\/h1>/)[1]}</div></body>`);
   await pg.evaluate(() => document.fonts.ready);
   await pg.screenshot({ path: path.join(raiz, 'img/og.jpg'), type: 'jpeg', quality: 84 });
   await b.close();

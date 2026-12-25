@@ -46,9 +46,9 @@
   <section class="abertura">
     <div class="letras" id="letras" aria-hidden="true"><img src="/img/letras.webp" width="1536" height="622" alt="" fetchpriority="high"></div>
     <div class="frente">
-      <h1>Sorvete à base de leite, feito no Pioneiros</h1>
+      <h1>Sorvete com calda até o fundo do pote</h1>
       <div>
-        <p>Fabricação própria em Campo Grande, com leite em pó na massa em vez de gordura vegetal.</p>
+        <p>Fabricação própria no Pioneiros, em Campo Grande, com leite em pó na massa em vez de gordura vegetal.</p>
         <div class="acoes">
           <a class="botao" href="#pedido">Montar pedido</a>
           <a class="botao vazado" href="https://pedido.anota.ai/loja/facci-sorvetes-e-aai" target="_blank" rel="noopener">Ver cardápio</a>
@@ -73,38 +73,42 @@
   <section class="secao pedido" id="pedido">
     <div class="titulo">
       <h2>Monte o seu pedido</h2>
-      <p>Escolha a cuba e o tamanho. O WhatsApp abre com a mensagem pronta, e lá confirmamos valor, disponibilidade e entrega.</p>
+      <p>Escolha um ou mais sabores, com o tamanho e a quantidade de cada um. O WhatsApp abre com a lista pronta, e lá confirmamos valor, disponibilidade e entrega.</p>
     </div>
     <div class="balcao">
       <fieldset class="freezer">
-        <legend>Sabor</legend>
+        <legend>Marque quantos sabores quiser</legend>
         <div class="cubas">
-        <label class="cuba"><input type="radio" name="sabor" value="0" checked data-nome="Frutas Vermelhas" data-texto="Massa rosa mesclada com calda de frutas vermelhas." data-a="#f7a3c4" data-b="#8d0b2c" data-p=""><span class="gelo"><img src="/img/cubas/0.webp" width="640" height="480" loading="lazy" alt=""></span><span class="placa">Frutas Vermelhas</span></label>
-        <label class="cuba"><input type="radio" name="sabor" value="1" data-nome="Iogurte Grego com Amarena" data-texto="Massa de iogurte grego com calda de amarena." data-a="#fbf3ea" data-b="#5e1033" data-p=""><span class="gelo"><img src="/img/cubas/1.webp" width="640" height="480" loading="lazy" alt=""></span><span class="placa">Iogurte Grego com Amarena</span></label>
-        <label class="cuba"><input type="radio" name="sabor" value="2" data-nome="Leite em Pó com Creme de Avelã" data-texto="Massa de leite em pó com creme de avelã e cacau." data-a="#fbf0d6" data-b="#4b2413" data-p=""><span class="gelo"><img src="/img/cubas/2.webp" width="640" height="480" loading="lazy" alt=""></span><span class="placa">Leite em Pó com Creme de Avelã</span></label>
-        <label class="cuba"><input type="radio" name="sabor" value="3" data-nome="Chocolate Suíço" data-texto="Para quem prefere chocolate do começo ao fim." data-a="#9a6242" data-b="#33160c" data-p=""><span class="gelo"><img src="/img/cubas/3.webp" width="640" height="480" loading="lazy" alt=""></span><span class="placa">Chocolate Suíço</span></label>
-        <label class="cuba"><input type="radio" name="sabor" value="4" data-nome="Maracujá" data-texto="Azedinho e refrescante." data-a="#fce694" data-b="#e89a0c" data-p="#33200f"><span class="gelo"><img src="/img/cubas/4.webp" width="640" height="480" loading="lazy" alt=""></span><span class="placa">Maracujá</span></label>
-        <label class="cuba"><input type="radio" name="sabor" value="5" data-nome="Coco com Chocolate" data-texto="A dupla clássica dos bombons." data-a="#fdfaf3" data-b="#3d1c10" data-p="#ffffff"><span class="gelo"><img src="/img/cubas/5.webp" width="640" height="480" loading="lazy" alt=""></span><span class="placa">Coco com Chocolate</span></label>
-        <label class="cuba"><input type="radio" name="sabor" value="6" data-nome="Biscoito com Chocolate" data-texto="Massa clara com biscoito de chocolate." data-a="#f4efe8" data-b="#4a2a1d" data-p="#211715"><span class="gelo"><img src="/img/cubas/6.webp" width="640" height="480" loading="lazy" alt=""></span><span class="placa">Biscoito com Chocolate</span></label>
-        <label class="cuba"><input type="radio" name="sabor" value="7" data-nome="Abacaxi" data-texto="Com pedacinhos da fruta." data-a="#fdf4cf" data-b="#e0a92c" data-p=""><span class="gelo"><img src="/img/cubas/7.webp" width="640" height="480" loading="lazy" alt=""></span><span class="placa">Abacaxi</span></label>
+        <label class="cuba"><input type="checkbox" name="sabor" value="0" autocomplete="off" data-nome="Frutas Vermelhas" data-texto="Massa rosa mesclada com calda de frutas vermelhas." data-a="#f7a3c4" data-b="#8d0b2c" data-p=""><span class="gelo"><img src="/img/cubas/0.webp" width="640" height="480" loading="lazy" alt=""></span><span class="placa">Frutas Vermelhas</span></label>
+        <label class="cuba"><input type="checkbox" name="sabor" value="1" autocomplete="off" data-nome="Iogurte Grego com Amarena" data-texto="Massa de iogurte grego com calda de amarena." data-a="#fbf3ea" data-b="#5e1033" data-p=""><span class="gelo"><img src="/img/cubas/1.webp" width="640" height="480" loading="lazy" alt=""></span><span class="placa">Iogurte Grego com Amarena</span></label>
+        <label class="cuba"><input type="checkbox" name="sabor" value="2" autocomplete="off" data-nome="Leite em Pó com Creme de Avelã" data-texto="Massa de leite em pó com creme de avelã e cacau." data-a="#fbf0d6" data-b="#4b2413" data-p=""><span class="gelo"><img src="/img/cubas/2.webp" width="640" height="480" loading="lazy" alt=""></span><span class="placa">Leite em Pó com Creme de Avelã</span></label>
+        <label class="cuba"><input type="checkbox" name="sabor" value="3" autocomplete="off" data-nome="Chocolate Suíço" data-texto="Para quem prefere chocolate do começo ao fim." data-a="#9a6242" data-b="#33160c" data-p=""><span class="gelo"><img src="/img/cubas/3.webp" width="640" height="480" loading="lazy" alt=""></span><span class="placa">Chocolate Suíço</span></label>
+        <label class="cuba"><input type="checkbox" name="sabor" value="4" autocomplete="off" data-nome="Maracujá" data-texto="Azedinho e refrescante." data-a="#fce694" data-b="#e89a0c" data-p="#33200f"><span class="gelo"><img src="/img/cubas/4.webp" width="640" height="480" loading="lazy" alt=""></span><span class="placa">Maracujá</span></label>
+        <label class="cuba"><input type="checkbox" name="sabor" value="5" autocomplete="off" data-nome="Coco com Chocolate" data-texto="A dupla clássica dos bombons." data-a="#fdfaf3" data-b="#3d1c10" data-p="#ffffff"><span class="gelo"><img src="/img/cubas/5.webp" width="640" height="480" loading="lazy" alt=""></span><span class="placa">Coco com Chocolate</span></label>
+        <label class="cuba"><input type="checkbox" name="sabor" value="6" autocomplete="off" data-nome="Biscoito com Chocolate" data-texto="Massa clara com biscoito de chocolate." data-a="#f4efe8" data-b="#4a2a1d" data-p="#211715"><span class="gelo"><img src="/img/cubas/6.webp" width="640" height="480" loading="lazy" alt=""></span><span class="placa">Biscoito com Chocolate</span></label>
+        <label class="cuba"><input type="checkbox" name="sabor" value="7" autocomplete="off" data-nome="Abacaxi" data-texto="Com pedacinhos da fruta." data-a="#fdf4cf" data-b="#e0a92c" data-p=""><span class="gelo"><img src="/img/cubas/7.webp" width="640" height="480" loading="lazy" alt=""></span><span class="placa">Abacaxi</span></label>
         </div>
       </fieldset>
-      <div class="comanda">
-        <h3 id="c-nome">Frutas Vermelhas</h3>
-        <p id="c-texto">Massa rosa mesclada com calda de frutas vermelhas.</p>
-        <fieldset>
-          <legend>Tamanho</legend>
-          <div class="tamanhos">
-          <label><input type="radio" name="tamanho" value="pote de 1 litro" checked><span class="tam"><span class="des" style="--h:2.5rem"><svg viewBox="0 0 100 104" aria-hidden="true"><path class="m" d="M10 16h80l-9 78q-1 8-9 8H28q-8 0-9-8z"/><path class="c" d="M12 34q14-10 26 2t24 2 26-6l-2 14q-12 8-24-2t-25 2-23-2zM16 68q16-8 28 2t38-4l-2 14q-20 8-34-1t-28 1z"/><path class="v" d="M10 16h80l-9 78q-1 8-9 8H28q-8 0-9-8z"/><ellipse class="m" cx="50" cy="14" rx="42" ry="11"/><path class="c" d="M28 14q10-8 22-3t20 2q-6 9-18 6t-24-5z"/><ellipse class="v" cx="50" cy="14" rx="42" ry="11"/></svg></span><strong>1 L</strong><small>Pote</small></span></label>
-          <label><input type="radio" name="tamanho" value="pote premium de 1,5 litro"><span class="tam"><span class="des" style="--h:2.9rem"><svg viewBox="0 0 100 104" aria-hidden="true"><path class="m" d="M10 16h80l-9 78q-1 8-9 8H28q-8 0-9-8z"/><path class="c" d="M12 34q14-10 26 2t24 2 26-6l-2 14q-12 8-24-2t-25 2-23-2zM16 68q16-8 28 2t38-4l-2 14q-20 8-34-1t-28 1z"/><path class="v" d="M10 16h80l-9 78q-1 8-9 8H28q-8 0-9-8z"/><ellipse class="m" cx="50" cy="14" rx="42" ry="11"/><path class="c" d="M28 14q10-8 22-3t20 2q-6 9-18 6t-24-5z"/><ellipse class="v" cx="50" cy="14" rx="42" ry="11"/></svg></span><strong>1,5 L</strong><small>Premium</small></span></label>
-          <label><input type="radio" name="tamanho" value="pote de 2 litros"><span class="tam"><span class="des" style="--h:3.25rem"><svg viewBox="0 0 100 104" aria-hidden="true"><path class="m" d="M10 16h80l-9 78q-1 8-9 8H28q-8 0-9-8z"/><path class="c" d="M12 34q14-10 26 2t24 2 26-6l-2 14q-12 8-24-2t-25 2-23-2zM16 68q16-8 28 2t38-4l-2 14q-20 8-34-1t-28 1z"/><path class="v" d="M10 16h80l-9 78q-1 8-9 8H28q-8 0-9-8z"/><ellipse class="m" cx="50" cy="14" rx="42" ry="11"/><path class="c" d="M28 14q10-8 22-3t20 2q-6 9-18 6t-24-5z"/><ellipse class="v" cx="50" cy="14" rx="42" ry="11"/></svg></span><strong>2 L</strong><small>Pote</small></span></label>
-          <label><input type="radio" name="tamanho" value="caixa de 5 litros"><span class="tam"><span class="des" style="--h:4.2rem"><svg viewBox="0 0 100 104" aria-hidden="true"><path class="m" d="M8 22q10-14 26-8t30-4 28 12z"/><path class="c" d="M24 18q14-8 26-1t26-1l-4 7H28z"/><path class="x" d="M6 22h88v74q0 6-6 6H12q-6 0-6-6z"/><path class="a" d="M6 22h88v9H6z"/><circle class="m" cx="39" cy="57" r="11"/><circle class="c" cx="61" cy="57" r="11"/><circle class="m" cx="50" cy="46" r="11"/><path class="a" d="M22 74h56v13H22z"/></svg></span><strong>5 L</strong><small>Encomenda</small></span></label>
-          <label><input type="radio" name="tamanho" value="caixa de 10 litros"><span class="tam"><span class="des" style="--h:5.25rem"><svg viewBox="0 0 100 104" aria-hidden="true"><path class="m" d="M8 22q10-14 26-8t30-4 28 12z"/><path class="c" d="M24 18q14-8 26-1t26-1l-4 7H28z"/><path class="x" d="M6 22h88v74q0 6-6 6H12q-6 0-6-6z"/><path class="a" d="M6 22h88v9H6z"/><circle class="m" cx="39" cy="57" r="11"/><circle class="c" cx="61" cy="57" r="11"/><circle class="m" cx="50" cy="46" r="11"/><path class="a" d="M22 74h56v13H22z"/></svg></span><strong>10 L</strong><small>Encomenda</small></span></label>
-          </div>
-        </fieldset>
-        <a class="botao" id="enviar" href="https://wa.me/5567992075203?text=Ol%C3%A1%21%20Quero%20pedir%20sorvete%20de%20Frutas%20Vermelhas%2C%20pote%20de%201%20litro.%20Tem%20dispon%C3%ADvel%3F%20Qual%20o%20valor%3F" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+      <div class="comanda" id="comanda">
+        <h3>Seu pedido</h3>
+        <p id="c-total" role="status">Toque nas cubas para escolher os sabores.</p>
+        <ul class="itens" id="itens"></ul>
+        <a class="botao" id="enviar" href="https://wa.me/5567992075203?text=Ol%C3%A1%21%20Quero%20fazer%20um%20pedido." target="_blank" rel="noopener">Pedir no WhatsApp</a>
         <p class="nota">Caixas de 5 e 10 litros são feitas sob encomenda. Mais sabores, açaí e copos montados no <a href="https://pedido.anota.ai/loja/facci-sorvetes-e-aai" target="_blank" rel="noopener">cardápio de delivery</a>.</p>
       </div>
+      <template id="item">
+        <li>
+          <div class="linha"><span class="des"></span><div><strong></strong><small></small></div><button type="button" class="tirar"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+          <fieldset class="tams"><legend class="oculto"></legend>
+            <label><input type="radio" value="pote de 1 litro" data-h="2.2" checked><span>1 L</span><template><svg viewBox="0 0 100 104" aria-hidden="true"><path class="m" d="M10 16h80l-9 78q-1 8-9 8H28q-8 0-9-8z"/><path class="c" d="M12 34q14-10 26 2t24 2 26-6l-2 14q-12 8-24-2t-25 2-23-2zM16 68q16-8 28 2t38-4l-2 14q-20 8-34-1t-28 1z"/><path class="v" d="M10 16h80l-9 78q-1 8-9 8H28q-8 0-9-8z"/><ellipse class="m" cx="50" cy="14" rx="42" ry="11"/><path class="c" d="M28 14q10-8 22-3t20 2q-6 9-18 6t-24-5z"/><ellipse class="v" cx="50" cy="14" rx="42" ry="11"/></svg></template></label>
+            <label><input type="radio" value="pote premium de 1,5 litro" data-h="2.5"><span>1,5 L</span><template><svg viewBox="0 0 100 104" aria-hidden="true"><path class="m" d="M10 16h80l-9 78q-1 8-9 8H28q-8 0-9-8z"/><path class="c" d="M12 34q14-10 26 2t24 2 26-6l-2 14q-12 8-24-2t-25 2-23-2zM16 68q16-8 28 2t38-4l-2 14q-20 8-34-1t-28 1z"/><path class="v" d="M10 16h80l-9 78q-1 8-9 8H28q-8 0-9-8z"/><ellipse class="m" cx="50" cy="14" rx="42" ry="11"/><path class="c" d="M28 14q10-8 22-3t20 2q-6 9-18 6t-24-5z"/><ellipse class="v" cx="50" cy="14" rx="42" ry="11"/></svg></template></label>
+            <label><input type="radio" value="pote de 2 litros" data-h="2.8"><span>2 L</span><template><svg viewBox="0 0 100 104" aria-hidden="true"><path class="m" d="M10 16h80l-9 78q-1 8-9 8H28q-8 0-9-8z"/><path class="c" d="M12 34q14-10 26 2t24 2 26-6l-2 14q-12 8-24-2t-25 2-23-2zM16 68q16-8 28 2t38-4l-2 14q-20 8-34-1t-28 1z"/><path class="v" d="M10 16h80l-9 78q-1 8-9 8H28q-8 0-9-8z"/><ellipse class="m" cx="50" cy="14" rx="42" ry="11"/><path class="c" d="M28 14q10-8 22-3t20 2q-6 9-18 6t-24-5z"/><ellipse class="v" cx="50" cy="14" rx="42" ry="11"/></svg></template></label>
+            <label><input type="radio" value="caixa de 5 litros" data-h="3.2"><span>5 L</span><template><svg viewBox="0 0 100 104" aria-hidden="true"><path class="m" d="M8 22q10-14 26-8t30-4 28 12z"/><path class="c" d="M24 18q14-8 26-1t26-1l-4 7H28z"/><path class="x" d="M6 22h88v74q0 6-6 6H12q-6 0-6-6z"/><path class="a" d="M6 22h88v9H6z"/><circle class="m" cx="39" cy="57" r="11"/><circle class="c" cx="61" cy="57" r="11"/><circle class="m" cx="50" cy="46" r="11"/><path class="a" d="M22 74h56v13H22z"/></svg></template></label>
+            <label><input type="radio" value="caixa de 10 litros" data-h="3.8"><span>10 L</span><template><svg viewBox="0 0 100 104" aria-hidden="true"><path class="m" d="M8 22q10-14 26-8t30-4 28 12z"/><path class="c" d="M24 18q14-8 26-1t26-1l-4 7H28z"/><path class="x" d="M6 22h88v74q0 6-6 6H12q-6 0-6-6z"/><path class="a" d="M6 22h88v9H6z"/><circle class="m" cx="39" cy="57" r="11"/><circle class="c" cx="61" cy="57" r="11"/><circle class="m" cx="50" cy="46" r="11"/><path class="a" d="M22 74h56v13H22z"/></svg></template></label>
+          </fieldset>
+          <div class="qtd" role="group"><span aria-hidden="true">Quantidade</span><button type="button" class="menos" aria-label="Diminuir">&minus;</button><output>1</output><button type="button" class="mais" aria-label="Aumentar">+</button></div>
+        </li>
+      </template>
     </div>
   </section>
 
@@ -174,7 +178,7 @@
       <details><summary>Vocês entregam?</summary><p>Sim. Peça pelo WhatsApp ou pelo cardápio de delivery. A taxa e o prazo dependem do seu endereço e são informados antes de você confirmar.</p></details>
       <details><summary>Preciso encomendar as caixas de 5 e 10 litros?</summary><p>Sim, as caixas são feitas sob encomenda. Chame no WhatsApp com a data em mente para combinarmos o prazo.</p></details>
       <details><summary>Tem sorvete sem leite?</summary><p>Os sorvetes de massa levam leite. Se você tem alergia ou intolerância, fale com a gente antes de pedir para confirmar os ingredientes.</p></details>
-      <details><summary>Onde vejo os preços?</summary><p>No cardápio de delivery ou na conversa pelo WhatsApp, onde confirmamos o valor do sabor e do tamanho que você escolheu.</p></details>
+      <details><summary>Onde vejo os preços?</summary><p>No cardápio de delivery ou na conversa pelo WhatsApp, onde confirmamos o valor dos sabores e tamanhos que você escolheu.</p></details>
     </div>
   </section>
 
@@ -194,8 +198,8 @@
       <button type="button" class="botao vazado" id="ver-mapa">Aceitar e ver o mapa</button>
     </div>
   </section>
+  <a class="botao fixo" id="fixo" href="#pedido" hidden>Montar pedido</a>
 </main>
-<a class="botao fixo" id="fixo" href="#pedido" hidden>Montar pedido</a>
 <footer class="rodape">
   <p class="lema">Sabor que fascina</p>
   <dl>
