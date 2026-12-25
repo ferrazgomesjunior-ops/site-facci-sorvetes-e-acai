@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Política de Reembolso | Facci Sorvetes</title>
+<meta name="description" content="Cancelamento, arrependimento e reembolso de pedidos da Facci Sorvetes.">
+<meta name="theme-color" content="#fbd0e0">
+<link rel="icon" href="/img/icon.png">
+<link rel="apple-touch-icon" href="/img/icon.png">
+<link rel="preload" href="/fonts/shrikhand.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/js/tema.js"></script>
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<header class="topo">
+  <a class="logo" href="/" aria-label="Facci Sorvetes, início"><img src="/img/logo.webp" width="60" height="60" alt=""><span>Facci Sorvetes</span></a>
+  <nav id="menu" aria-label="Principal">
+    <a href="/#sabores-da-casa">Sabores</a>
+    <a href="/#tamanhos">Tamanhos</a>
+    <a href="/#picoles">Picolés</a>
+    <a href="/#como-pedir">Como pedir</a>
+    <a href="/#caixas">Festas e revenda</a>
+    <a href="/#onde">Onde fica</a>
+  </nav>
+  <button type="button" class="tema" id="tema" aria-label="Mudar para tema escuro">
+    <svg class="lua" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20.5 14.6A8.8 8.8 0 0 1 9.4 3.5a8.8 8.8 0 1 0 11.1 11.1z"/></svg>
+    <svg class="sol" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M12 1.8v3M12 19.2v3M1.8 12h3M19.2 12h3M4.8 4.8l2.1 2.1M17.1 17.1l2.1 2.1M4.8 19.2l2.1-2.1M17.1 6.9l2.1-2.1"/></svg>
+    <span>Escuro</span>
+  </button>
+  <a class="botao cta" href="/#pedido">Fazer pedido</a>
+  <button type="button" class="abrir" id="abrir" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button>
+</header>
+<main class="legal">
+<a class="marca" href="/"><img src="/img/logo.webp" width="60" height="60" alt="">Voltar para o site</a>
+<h1>Política de Reembolso</h1>
+<p>Atualizado em 25 de dezembro de 2026.</p>
+
+<h2>Direito de arrependimento</h2>
+<p>Em compras feitas fora da loja, como por WhatsApp ou delivery, você pode desistir em até 7 dias a partir do pedido ou do recebimento, com devolução do valor pago, inclusive a entrega (art. 49 do Código de Defesa do Consumidor).</p>
+<p>Sorvete é perecível. Avise o quanto antes e mantenha o produto congelado e fechado até combinarmos a devolução.</p>
+<h2>Produto errado, derretido ou com problema</h2>
+<p>Fale conosco assim que receber e, se puder, envie uma foto. Você pode escolher a troca, o abatimento ou a devolução do valor, conforme o Código de Defesa do Consumidor.</p>
+<h2>Encomendas</h2>
+<p>Para cancelar uma encomenda de caixa, avise assim que possível. As condições combinadas não limitam os direitos previstos em lei.</p>
+<h2>Como pedir</h2>
+<p>Envie nome e dados do pedido pelo WhatsApp (67) 99207-5203. O reembolso é feito pelo mesmo meio de pagamento, em até <mark>[definir prazo]</mark>.</p>
+</main>
+<footer class="rodape">
+  <p class="lema"><img src="/img/logo.webp" width="96" height="96" loading="lazy" alt="Facci Sorvetes">Sabor que fascina</p>
+  <dl>
+    <div><dt>Razão social:</dt><dd><mark>[preencher]</mark></dd></div>
+    <div><dt>CNPJ:</dt><dd><mark>[00.000.000/0000-00]</mark></dd></div>
+    <div><dt>Endereço:</dt><dd>Rua Francisco dos Anjos, 1075, Pioneiros, Campo Grande, MS, CEP 79070-190</dd></div>
+    <div><dt>E-mail:</dt><dd><mark>[preencher]</mark></dd></div>
+    <div><dt>WhatsApp:</dt><dd>(67) 99207-5203</dd></div>
+  </dl>
+  <ul>
+    <li><a href="/privacidade">Política de Privacidade</a></li>
+    <li><a href="/termos">Termos de Serviço</a></li>
+    <li><a href="/reembolso">Política de Reembolso</a></li>
+    <li><button type="button" id="rever">Preferências de cookies</button></li>
+  </ul>
+  <p class="alergia">Os sorvetes de massa contêm leite. Alguns sabores podem conter glúten, soja, amendoim, castanhas ou ovos. Tem alergia ou intolerância? Confirme os ingredientes no WhatsApp antes de pedir.</p>
+</footer>
+
+<section class="cookies" id="cookies" aria-label="Consentimento de cookies" hidden>
+  <p>O mapa do Google usa cookies e só carrega se você aceitar. O resto do site funciona sem ele. <a href="/privacidade">Saiba mais</a></p>
+  <div id="c-prefs" hidden>
+    <label><input type="checkbox" checked disabled> Essencial: guarda esta escolha e o tema claro ou escuro</label>
+    <label><input type="checkbox" id="c-mapa"> Mapa do Google</label>
+  </div>
+  <div class="acoes">
+    <button type="button" class="botao" id="c-aceitar">Aceitar</button>
+    <button type="button" class="botao" id="c-recusar">Recusar</button>
+    <button type="button" class="botao vazado" id="c-abrir">Preferências</button>
+    <button type="button" class="botao vazado" id="c-salvar" hidden>Salvar escolha</button>
+  </div>
+</section>
+<script src="/js/site.js" defer></script>
+</body>
+</html>
