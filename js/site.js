@@ -51,9 +51,10 @@ if (sabores.length) {
   bolas.forEach((b, i) => { b.onclick = () => { sabores[i].checked = true; atualizar(); }; });
   atualizar();
 
-  /* Sem WebGL, fica a imagem pronta das letras. */
+  /* Sem WebGL ou sem massa.js, fica a imagem pronta das letras. */
   const relevo = new Image();
   relevo.onload = () => {
+    if (typeof criarMassa !== 'function') return;
     const canvas = document.createElement('canvas');
     caixa.append(canvas);
     massa = criarMassa(canvas, relevo);
