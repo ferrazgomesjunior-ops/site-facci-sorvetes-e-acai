@@ -1,9 +1,35 @@
 import json
+from urllib.parse import quote
 # Gera index.html e as páginas legais na raiz do projeto.
 from pathlib import Path
 P=str(Path(__file__).resolve().parent.parent)+'/'
+
+# ---------- Edite aqui ----------
+WHATSAPP='5567992075203'
 ANOTA='https://pedido.anota.ai/loja/facci-sorvetes-e-aai'
+SITE='https://facci-sorvetes.vercel.app'
+# nome, descrição, cor da massa, cor da calda, cor dos pedaços (ou '').
+# Mudou sabor ou cor? Rode também: node ferramentas/texturas.js
+SABORES=[
+ ('Frutas Vermelhas','Massa rosa mesclada com calda de frutas vermelhas.','#f7a3c4','#8d0b2c',''),
+ ('Iogurte Grego com Amarena','Massa de iogurte grego com calda de amarena.','#fbf3ea','#5e1033',''),
+ ('Leite em Pó com Creme de Avelã','Massa de leite em pó com creme de avelã e cacau.','#fbf0d6','#4b2413',''),
+ ('Chocolate Suíço','Para quem prefere chocolate do começo ao fim.','#9a6242','#33160c',''),
+ ('Maracujá','Azedinho e refrescante.','#fce694','#e89a0c','#33200f'),
+ ('Coco com Chocolate','A dupla clássica dos bombons.','#fdfaf3','#3d1c10','#ffffff'),
+ ('Biscoito com Chocolate','Massa clara com biscoito de chocolate.','#f4efe8','#4a2a1d','#211715'),
+ ('Abacaxi','Com pedacinhos da fruta.','#fdf4cf','#e0a92c',''),
+]
+# rótulo, texto do pedido, observação, altura do desenho em rem, é caixa?
+TAMANHOS=[('1 L','pote de 1 litro','Pote',2.5,0),('1,5 L','pote premium de 1,5 litro','Premium',2.9,0),('2 L','pote de 2 litros','Pote',3.25,0),('5 L','caixa de 5 litros','Encomenda',4.2,1),('10 L','caixa de 10 litros','Encomenda',5.25,1)]
+# nome, cor do picolé, cor do texto
+PICOLES=[('Morango','#ff8f8a','#3d0a27'),('Uva','#5b2a91','#fff'),('Limão','#b7dd5b','#3d0a27'),('Coco','#ffffff','#3d0a27'),('Milho verde','#ffd84d','#3d0a27'),('Groselha','#7d0b28','#fff'),('Chocolate branco','#fff1cf','#3d0a27'),('Leite condensado','#ffe3a6','#3d0a27'),('Pinta Língua','#1a5fc4','#fff')]
+# --------------------------------
+
 D='Fabricação própria de sorvetes, picolés e açaí no bairro Pioneiros, em Campo Grande (MS). Massa à base de leite em pó. Peça pelo WhatsApp ou delivery.'
+zap=lambda t:f'https://wa.me/{WHATSAPP}?text={quote(t)}'
+pedir=lambda s,t:zap(f'Olá! Quero pedir sorvete de {s}, {t}. Tem disponível? Qual o valor?')
+NOVA='target="_blank" rel="noopener"'
 def head(t,d,x=''): return f'''<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -11,36 +37,35 @@ def head(t,d,x=''): return f'''<!DOCTYPE html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{t}</title>
 <meta name="description" content="{d}">
-<meta name="theme-color" content="#fbd0e0">
+<meta name="theme-color" content="#8fdfea">
 <link rel="icon" href="/img/icon.png">
 <link rel="apple-touch-icon" href="/img/icon.png">
-<link rel="preload" href="/fonts/shrikhand.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/bagel.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/js/tema.js"></script>
 <link rel="stylesheet" href="/css/site.css">
 {x}</head>
 <body>
 '''
 TOPO='''<header class="topo">
-  <a class="logo" href="/" aria-label="Facci Sorvetes, início"><img src="/img/logo.webp" width="60" height="60" alt=""><span>Facci Sorvetes</span></a>
+  <a class="logo" href="/" aria-label="Facci Sorvetes, início"><img src="/img/logo.webp" width="52" height="52" alt=""><span>Facci Sorvetes</span></a>
   <nav id="menu" aria-label="Principal">
-    <a href="/#sabores-da-casa">Sabores</a>
-    <a href="/#tamanhos">Tamanhos</a>
+    <a href="/#massa">A massa</a>
     <a href="/#picoles">Picolés</a>
-    <a href="/#como-pedir">Como pedir</a>
     <a href="/#caixas">Festas e revenda</a>
+    <a href="/#duvidas">Dúvidas</a>
     <a href="/#onde">Onde fica</a>
   </nav>
   <button type="button" class="tema" id="tema" aria-label="Mudar para tema escuro">
-    <svg class="lua" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20.5 14.6A8.8 8.8 0 0 1 9.4 3.5a8.8 8.8 0 1 0 11.1 11.1z"/></svg>
-    <svg class="sol" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M12 1.8v3M12 19.2v3M1.8 12h3M19.2 12h3M4.8 4.8l2.1 2.1M17.1 17.1l2.1 2.1M4.8 19.2l2.1-2.1M17.1 6.9l2.1-2.1"/></svg>
+    <svg class="lua" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.5 14.6A8.8 8.8 0 0 1 9.4 3.5a8.8 8.8 0 1 0 11.1 11.1z"/></svg>
+    <svg class="sol" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M12 1.8v3M12 19.2v3M1.8 12h3M19.2 12h3M4.8 4.8l2.1 2.1M17.1 17.1l2.1 2.1M4.8 19.2l2.1-2.1M17.1 6.9l2.1-2.1"/></svg>
     <span>Escuro</span>
   </button>
-  <a class="botao cta" href="/#pedido">Fazer pedido</a>
-  <button type="button" class="abrir" id="abrir" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button>
+  <a class="botao cta" href="/#pedido">Montar pedido</a>
+  <button type="button" class="abrir" id="abrir" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="l1" d="M4 8h16"/><path class="l2" d="M4 16h16"/></svg><span>Menu</span></button>
 </header>
 '''
 FOOT='''<footer class="rodape">
-  <p class="lema"><img src="/img/logo.webp" width="96" height="96" loading="lazy" alt="Facci Sorvetes">Sabor que fascina</p>
+  <p class="lema">Sabor que fascina</p>
   <dl>
     <div><dt>Razão social:</dt><dd><mark>[preencher]</mark></dd></div>
     <div><dt>CNPJ:</dt><dd><mark>[00.000.000/0000-00]</mark></dd></div>
@@ -70,159 +95,134 @@ FOOT='''<footer class="rodape">
     <button type="button" class="botao vazado" id="c-salvar" hidden>Salvar escolha</button>
   </div>
 </section>
+<script src="/js/massa.js" defer></script>
 <script src="/js/site.js" defer></script>
 </body>
 </html>
 '''
-ld=json.dumps({"@context":"https://schema.org","@type":"IceCreamShop","name":"Facci Sorvetes","description":D,"telephone":"+55 67 99207-5203","address":{"@type":"PostalAddress","streetAddress":"Rua Francisco dos Anjos, 1075","addressLocality":"Campo Grande","addressRegion":"MS","postalCode":"79070-190","addressCountry":"BR"},"hasMenu":ANOTA,"sameAs":["https://www.instagram.com/faccisorvetes/","https://www.facebook.com/faccisorvetes/"]},ensure_ascii=False)
-tam=[('1 L','pote de 1 litro'),('1,5 L premium','pote premium de 1,5 litro'),('2 L','pote de 2 litros'),('Caixa 5 L','caixa de 5 litros'),('Caixa 10 L','caixa de 10 litros')]
-tams='\n'.join(f'            <label><input type="radio" name="tamanho" value="{v}"{" checked" if i==0 else ""}><span>{n}</span></label>' for i,(n,v) in enumerate(tam))
-idx=head('Facci Sorvetes | Sorvete de fabricação própria em Campo Grande, MS',D,f'''<meta property="og:type" content="website">
+ld=json.dumps({"@context":"https://schema.org","@type":"IceCreamShop","name":"Facci Sorvetes","description":D,"url":SITE,"image":SITE+"/img/og.jpg","telephone":"+55 67 99207-5203","address":{"@type":"PostalAddress","streetAddress":"Rua Francisco dos Anjos, 1075","addressLocality":"Campo Grande","addressRegion":"MS","postalCode":"79070-190","addressCountry":"BR"},"hasMenu":ANOTA,"sameAs":["https://www.instagram.com/faccisorvetes/","https://www.facebook.com/faccisorvetes/"]},ensure_ascii=False)
+
+POTE='<svg viewBox="0 0 100 104" aria-hidden="true"><path class="m" d="M10 16h80l-9 78q-1 8-9 8H28q-8 0-9-8z"/><path class="c" d="M12 34q14-10 26 2t24 2 26-6l-2 14q-12 8-24-2t-25 2-23-2zM16 68q16-8 28 2t38-4l-2 14q-20 8-34-1t-28 1z"/><path class="v" d="M10 16h80l-9 78q-1 8-9 8H28q-8 0-9-8z"/><ellipse class="m" cx="50" cy="14" rx="42" ry="11"/><path class="c" d="M28 14q10-8 22-3t20 2q-6 9-18 6t-24-5z"/><ellipse class="v" cx="50" cy="14" rx="42" ry="11"/></svg>'
+CAIXA='<svg viewBox="0 0 100 104" aria-hidden="true"><path class="m" d="M8 22q10-14 26-8t30-4 28 12z"/><path class="c" d="M24 18q14-8 26-1t26-1l-4 7H28z"/><path class="x" d="M6 22h88v74q0 6-6 6H12q-6 0-6-6z"/><path class="a" d="M6 22h88v9H6z"/><circle class="m" cx="39" cy="57" r="11"/><circle class="c" cx="61" cy="57" r="11"/><circle class="m" cx="50" cy="46" r="11"/><path class="a" d="M22 74h56v13H22z"/></svg>'
+bolas='\n'.join(f'        <button type="button" data-sabor="{i}" aria-label="{s[0]}" aria-pressed="{"false" if i else "true"}"><img src="/img/cubas/{i}.webp" width="640" height="480" alt=""></button>' for i,s in enumerate(SABORES))
+cubas='\n'.join(f'        <label class="cuba"><input type="radio" name="sabor" value="{i}"{"" if i else " checked"} data-nome="{s[0]}" data-texto="{s[1]}" data-a="{s[2]}" data-b="{s[3]}" data-p="{s[4]}"><span class="gelo"><img src="/img/cubas/{i}.webp" width="640" height="480" loading="lazy" alt=""></span><span class="placa">{s[0]}</span></label>' for i,s in enumerate(SABORES))
+tams='\n'.join(f'          <label><input type="radio" name="tamanho" value="{v}"{"" if i else " checked"}><span class="tam"><span class="des" style="--h:{h}rem">{CAIXA if cx else POTE}</span><strong>{n}</strong><small>{o}</small></span></label>' for i,(n,v,o,h,cx) in enumerate(TAMANHOS))
+palitos='\n'.join(f'      <li style="--cor:{c};--txt:{x}"><span>{n}</span></li>' for n,c,x in PICOLES)
+frase=' '.join(f'<span>{w}</span>' for w in 'A calda entra mesclada: aparece na lateral e no fundo do pote, não só por cima.'.split())
+idx=head('Facci Sorvetes | Sorvete de fabricação própria em Campo Grande, MS',D,f'''<link rel="preload" href="/img/letras.webp" as="image" type="image/webp">
+<meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Facci Sorvetes: sabor que fascina">
 <meta property="og:description" content="{D}">
+<meta property="og:image" content="{SITE}/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{ld}</script>
 ''')+f'''<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 {TOPO}
 <main id="conteudo">
   <section class="abertura">
-    <div class="pedido">
+    <div class="letras" id="letras" aria-hidden="true"><img src="/img/letras.webp" width="1536" height="622" alt="" fetchpriority="high"></div>
+    <div class="frente">
       <h1>Sorvete à base de leite, feito no Pioneiros</h1>
-      <p>Fabricação própria em Campo Grande, com leite em pó na massa em vez de gordura vegetal. Escolha o sabor e peça.</p>
-      <div class="pote" aria-hidden="true"><canvas id="pote"></canvas></div>
-      <div class="escolha" id="pedido">
-        <fieldset>
-          <legend>Sabor</legend>
-          <div class="opcoes" id="sabores"></div>
-        </fieldset>
-        <fieldset>
-          <legend>Tamanho</legend>
-          <div class="opcoes tamanhos">
-{tams}
-          </div>
-        </fieldset>
-        <div class="enviar">
-          <a class="botao" id="enviar" href="https://wa.me/5567992075203" target="_blank" rel="noopener">Pedir no WhatsApp</a>
-          <a class="botao vazado" href="{ANOTA}" target="_blank" rel="noopener">Ver cardápio de delivery</a>
+      <div>
+        <p>Fabricação própria em Campo Grande, com leite em pó na massa em vez de gordura vegetal.</p>
+        <div class="acoes">
+          <a class="botao" href="#pedido">Montar pedido</a>
+          <a class="botao vazado" href="{ANOTA}" {NOVA}>Ver cardápio</a>
         </div>
-        <p class="nota">Preço e disponibilidade são confirmados na conversa. Caixas são feitas sob encomenda.</p>
+      </div>
+    </div>
+    <div class="prova">
+      <p>Troque o sabor das letras: <strong id="prova-nome">{SABORES[0][0]}</strong></p>
+      <div class="bolas" role="group" aria-label="Sabor das letras">
+{bolas}
       </div>
     </div>
   </section>
 
-  <section class="secao fatos" aria-label="Por que Facci">
-    <svg class="calda" viewBox="0 0 3124 230" width="3124" height="230" aria-hidden="true"><path d="M0 0V52a33.0 19.8 0 0 1 66 0V113.0a17.0 17.0 0 0 0 34 0V52a26.0 15.6 0 0 1 52 0V73.0a11.0 11.0 0 0 0 22 0V52a37.0 22.2 0 0 1 74 0V167.0a23.0 23.0 0 0 0 46 0V52a30.0 18.0 0 0 1 60 0V91.0a13.0 13.0 0 0 0 26 0V52a35.0 21.0 0 0 1 70 0V137.0a19.0 19.0 0 0 0 38 0V52a25.0 15.0 0 0 1 50 0V66.0a10.0 10.0 0 0 0 20 0V52a40.0 24.0 0 0 1 80 0V198.0a27.0 27.0 0 0 0 54 0V52a29.0 17.4 0 0 1 58 0V101.0a15.0 15.0 0 0 0 30 0V52a27.0 16.2 0 0 1 54 0V76.0a12.0 12.0 0 0 0 24 0V52a36.0 21.6 0 0 1 72 0V150.0a22.0 22.0 0 0 0 44 0V52a31.0 18.6 0 0 1 62 0V94.0a14.0 14.0 0 0 0 28 0V52a33.0 19.8 0 0 1 66 0V126.0a18.0 18.0 0 0 0 36 0V52a26.0 15.6 0 0 1 52 0V69.0a11.0 11.0 0 0 0 22 0V52a35.0 21.0 0 0 1 70 0V176.0a24.0 24.0 0 0 0 48 0V52a30.0 18.0 0 0 1 60 0V97.0a15.0 15.0 0 0 0 30 0V52a37.0 22.2 0 0 1 74 0V140.0a20.0 20.0 0 0 0 40 0V52a33.0 19.8 0 0 1 66 0V113.0a17.0 17.0 0 0 0 34 0V52a26.0 15.6 0 0 1 52 0V73.0a11.0 11.0 0 0 0 22 0V52a37.0 22.2 0 0 1 74 0V167.0a23.0 23.0 0 0 0 46 0V52a30.0 18.0 0 0 1 60 0V91.0a13.0 13.0 0 0 0 26 0V52a35.0 21.0 0 0 1 70 0V137.0a19.0 19.0 0 0 0 38 0V52a25.0 15.0 0 0 1 50 0V66.0a10.0 10.0 0 0 0 20 0V52a40.0 24.0 0 0 1 80 0V198.0a27.0 27.0 0 0 0 54 0V52a29.0 17.4 0 0 1 58 0V101.0a15.0 15.0 0 0 0 30 0V52a27.0 16.2 0 0 1 54 0V76.0a12.0 12.0 0 0 0 24 0V52a36.0 21.6 0 0 1 72 0V150.0a22.0 22.0 0 0 0 44 0V52a31.0 18.6 0 0 1 62 0V94.0a14.0 14.0 0 0 0 28 0V52a33.0 19.8 0 0 1 66 0V126.0a18.0 18.0 0 0 0 36 0V52a26.0 15.6 0 0 1 52 0V69.0a11.0 11.0 0 0 0 22 0V52a35.0 21.0 0 0 1 70 0V176.0a24.0 24.0 0 0 0 48 0V52a30.0 18.0 0 0 1 60 0V97.0a15.0 15.0 0 0 0 30 0V52a37.0 22.2 0 0 1 74 0V140.0a20.0 20.0 0 0 0 40 0V52V0Z"/></svg>
-    <ul>
-      <li><h2>Fabricação própria</h2><p>Massa, caldas e recheios preparados aqui, no Pioneiros.</p></li>
-      <li><h2>Base de leite</h2><p>Usamos leite em pó na massa, em vez de gordura vegetal.</p></li>
-      <li><h2>Retire ou receba</h2><p>Busque na loja ou peça a entrega pelo WhatsApp.</p></li>
-    </ul>
-  </section>
-
-  <section class="base">
-    <img src="/img/massa.webp" width="698" height="784" loading="lazy" alt="Massa de sorvete cor-de-rosa sendo batida na produção">
-    <div>
-      <h2>A diferença começa na massa</h2>
-      <p>A base do nosso sorvete é leite em pó. Batemos cada massa aqui mesmo, com atenção à qualidade dos recheios, das caldas e de cada componente.</p>
-      <p>A calda entra mesclada: aparece na lateral e no fundo do pote, não só por cima.</p>
+  <section class="secao pedido" id="pedido">
+    <div class="titulo">
+      <h2>Monte o seu pedido</h2>
+      <p>Escolha a cuba e o tamanho. O WhatsApp abre com a mensagem pronta, e lá confirmamos valor, disponibilidade e entrega.</p>
+    </div>
+    <div class="balcao">
+      <fieldset class="freezer">
+        <legend>Sabor</legend>
+        <div class="cubas">
+{cubas}
+        </div>
+      </fieldset>
+      <div class="comanda">
+        <h3 id="c-nome">{SABORES[0][0]}</h3>
+        <p id="c-texto">{SABORES[0][1]}</p>
+        <fieldset>
+          <legend>Tamanho</legend>
+          <div class="tamanhos">
+{tams}
+          </div>
+        </fieldset>
+        <a class="botao" id="enviar" href="{pedir(SABORES[0][0],TAMANHOS[0][1])}" {NOVA}>Pedir no WhatsApp</a>
+        <p class="nota">Caixas de 5 e 10 litros são feitas sob encomenda. Mais sabores, açaí e copos montados no <a href="{ANOTA}" {NOVA}>cardápio de delivery</a>.</p>
+      </div>
     </div>
   </section>
 
-  <section class="secao vitrine" id="sabores-da-casa">
-    <div class="centro">
-      <h2>Escolha pelo olhar</h2>
-      <p>Fotos dos nossos sorvetes, do jeito que saem da produção.</p>
+  <section class="secao massa" id="massa">
+    <div class="prova-calda">
+      <img src="/img/frutas-vermelhas.webp" width="698" height="686" loading="lazy" alt="Pote transparente de sorvete rosa com calda de frutas vermelhas na lateral e no fundo">
+      <h2 class="frase">{frase}</h2>
     </div>
-    <ul class="fotos">
-      <li><img src="/img/iogurte-amarena.webp" width="699" height="632" loading="lazy" alt="Sorvete branco com calda escura de amarena e uma cereja inteira"><h3>Iogurte grego com amarena</h3></li>
-      <li><img src="/img/frutas-vermelhas.webp" width="698" height="686" loading="lazy" alt="Pote transparente de sorvete rosa com calda de frutas vermelhas na lateral e no fundo"><h3>Frutas vermelhas</h3></li>
-      <li><img src="/img/creme-chocolate.webp" width="656" height="818" loading="lazy" alt="Pote de sorvete claro com chocolate mesclado por cima e na lateral"><h3>Creme com chocolate</h3></li>
-      <li><img src="/img/abacaxi-frances.webp" width="694" height="454" loading="lazy" alt="Close de sorvete claro mesclado com calda cor de vinho"><h3>Abacaxi francês</h3></li>
-    </ul>
-    <div class="centro cabeca-menu">
-      <h2>Sabores da casa</h2>
-      <p>Toque em um sabor para montar o seu pedido.</p>
+    <div class="galeria">
+      <figure><img src="/img/iogurte-amarena.webp" width="699" height="632" loading="lazy" alt="Sorvete branco com calda escura de amarena e uma cereja inteira"><figcaption>Iogurte grego com amarena</figcaption></figure>
+      <figure><img src="/img/creme-chocolate.webp" width="656" height="818" loading="lazy" alt="Pote de sorvete claro com chocolate mesclado por cima e na lateral"><figcaption>Creme com chocolate</figcaption></figure>
+      <div class="texto">
+        <h3>Batida aqui, com leite em pó</h3>
+        <p>A base do nosso sorvete é leite em pó, em vez de gordura vegetal. Preparamos massa, caldas e recheios na nossa produção, no Pioneiros.</p>
+      </div>
+      <figure><img src="/img/abacaxi-frances.webp" width="694" height="454" loading="lazy" alt="Close de sorvete claro mesclado com calda cor de vinho"><figcaption>Abacaxi francês</figcaption></figure>
+      <figure><img src="/img/massa.webp" width="698" height="784" loading="lazy" alt="Massa de sorvete cor-de-rosa sendo batida na produção"><figcaption>Massa saindo da produção</figcaption></figure>
     </div>
-    <ul class="menu">
-      <li><button type="button" data-sabor="0"><i aria-hidden="true"></i><span><strong>Frutas Vermelhas</strong><span>Massa rosa mesclada com calda de frutas vermelhas.</span></span></button></li>
-      <li><button type="button" data-sabor="1"><i aria-hidden="true"></i><span><strong>Iogurte Grego com Amarena</strong><span>Massa de iogurte grego com calda de amarena.</span></span></button></li>
-      <li><button type="button" data-sabor="2"><i aria-hidden="true"></i><span><strong>Leite em Pó com Creme de Avelã</strong><span>Massa de leite em pó com creme de avelã e cacau.</span></span></button></li>
-      <li><button type="button" data-sabor="3"><i aria-hidden="true"></i><span><strong>Chocolate Suíço</strong><span>Para quem prefere chocolate do começo ao fim.</span></span></button></li>
-      <li><button type="button" data-sabor="4"><i aria-hidden="true"></i><span><strong>Maracujá</strong><span>Azedinho e refrescante.</span></span></button></li>
-      <li><button type="button" data-sabor="5"><i aria-hidden="true"></i><span><strong>Coco com Chocolate</strong><span>A dupla clássica dos bombons.</span></span></button></li>
-      <li><button type="button" data-sabor="6"><i aria-hidden="true"></i><span><strong>Biscoito com Chocolate</strong><span>Massa clara com biscoito de chocolate.</span></span></button></li>
-      <li><button type="button" data-sabor="7"><i aria-hidden="true"></i><span><strong>Abacaxi</strong><span>Com pedacinhos da fruta.</span></span></button></li>
-    </ul>
-    <p class="centro fim">Tem mais sabores, açaí e copos montados no <a href="{ANOTA}" target="_blank" rel="noopener">cardápio de delivery</a>.</p>
-  </section>
-
-  <section class="secao tamanhos-casa" id="tamanhos">
-    <div class="centro">
-      <h2>Do pote à caixa de 10 litros</h2>
-      <p>Toque no tamanho que combina com a ocasião.</p>
-    </div>
-    <ul class="escala">
-      <li><button type="button" data-tamanho="0"><span class="des" style="--h:92px"><svg viewBox="0 0 100 104" aria-hidden="true"><path class="m" d="M10 16h80l-9 78q-1 8-9 8H28q-8 0-9-8z"/><path class="c" d="M12 34q14-10 26 2t24 2 26-6l-2 14q-12 8-24-2t-25 2-23-2zM16 68q16-8 28 2t38-4l-2 14q-20 8-34-1t-28 1z"/><path class="v" d="M10 16h80l-9 78q-1 8-9 8H28q-8 0-9-8z"/><path class="b" d="M17 24l8 66"/><ellipse class="m" cx="50" cy="14" rx="42" ry="11"/><path class="c" d="M28 14q10-8 22-3t20 2q-6 9-18 6t-24-5z"/><ellipse class="v" cx="50" cy="14" rx="42" ry="11"/></svg></span><strong>1 L</strong><span>Pote</span><span>Para a sobremesa do dia.</span></button></li>
-      <li><button type="button" data-tamanho="1"><span class="des" style="--h:105px"><svg viewBox="0 0 100 104" aria-hidden="true"><path class="m" d="M10 16h80l-9 78q-1 8-9 8H28q-8 0-9-8z"/><path class="c" d="M12 34q14-10 26 2t24 2 26-6l-2 14q-12 8-24-2t-25 2-23-2zM16 68q16-8 28 2t38-4l-2 14q-20 8-34-1t-28 1z"/><path class="v" d="M10 16h80l-9 78q-1 8-9 8H28q-8 0-9-8z"/><path class="b" d="M17 24l8 66"/><ellipse class="m" cx="50" cy="14" rx="42" ry="11"/><path class="c" d="M28 14q10-8 22-3t20 2q-6 9-18 6t-24-5z"/><ellipse class="v" cx="50" cy="14" rx="42" ry="11"/></svg></span><strong>1,5 L</strong><span>Pote premium</span><span>Da linha premium da casa.</span></button></li>
-      <li><button type="button" data-tamanho="2"><span class="des" style="--h:116px"><svg viewBox="0 0 100 104" aria-hidden="true"><path class="m" d="M10 16h80l-9 78q-1 8-9 8H28q-8 0-9-8z"/><path class="c" d="M12 34q14-10 26 2t24 2 26-6l-2 14q-12 8-24-2t-25 2-23-2zM16 68q16-8 28 2t38-4l-2 14q-20 8-34-1t-28 1z"/><path class="v" d="M10 16h80l-9 78q-1 8-9 8H28q-8 0-9-8z"/><path class="b" d="M17 24l8 66"/><ellipse class="m" cx="50" cy="14" rx="42" ry="11"/><path class="c" d="M28 14q10-8 22-3t20 2q-6 9-18 6t-24-5z"/><ellipse class="v" cx="50" cy="14" rx="42" ry="11"/></svg></span><strong>2 L</strong><span>Pote</span><span>Para dividir com a família.</span></button></li>
-      <li><button type="button" data-tamanho="3"><span class="des" style="--h:157px"><svg viewBox="0 0 100 104" aria-hidden="true"><path class="m" d="M8 22q10-14 26-8t30-4 28 12z"/><path class="c" d="M24 18q14-8 26-1t26-1l-4 7H28z"/><path class="x" d="M6 22h88v74q0 6-6 6H12q-6 0-6-6z"/><path class="a" d="M6 22h88v9H6z"/><circle class="m" cx="39" cy="57" r="11"/><circle class="c" cx="61" cy="57" r="11"/><circle class="m" cx="50" cy="46" r="11"/><path class="a" d="M22 74h56v13H22z"/></svg></span><strong>5 L</strong><span>Caixa</span><span>Sob encomenda.</span></button></li>
-      <li><button type="button" data-tamanho="4"><span class="des" style="--h:198px"><svg viewBox="0 0 100 104" aria-hidden="true"><path class="m" d="M8 22q10-14 26-8t30-4 28 12z"/><path class="c" d="M24 18q14-8 26-1t26-1l-4 7H28z"/><path class="x" d="M6 22h88v74q0 6-6 6H12q-6 0-6-6z"/><path class="a" d="M6 22h88v9H6z"/><circle class="m" cx="39" cy="57" r="11"/><circle class="c" cx="61" cy="57" r="11"/><circle class="m" cx="50" cy="46" r="11"/><path class="a" d="M22 74h56v13H22z"/></svg></span><strong>10 L</strong><span>Caixa</span><span>Sob encomenda, para festa ou revenda.</span></button></li>
-    </ul>
   </section>
 
   <section class="secao picoles" id="picoles">
-    <div class="dupla">
-      <img src="/img/picole-azul.webp" width="694" height="762" loading="lazy" alt="Picolés azuis do sabor Pinta Língua empilhados">
+    <div class="cima">
+      <div>
+        <h2>Picolé para todo gosto, até para pintar a língua</h2>
+        <p>De fruta ou cremoso. Os sabores variam conforme a produção.</p>
+        <a class="botao claro" href="{zap('Olá! Quais sabores de picolé vocês têm hoje?')}" {NOVA}>Perguntar sabores de hoje</a>
+      </div>
       <img src="/img/picoles.webp" width="694" height="752" loading="lazy" alt="Picolés embalados de limão, milho verde, uva, coco e morango">
+      <img src="/img/picole-azul.webp" width="694" height="762" loading="lazy" alt="Picolés azuis do sabor Pinta Língua empilhados">
     </div>
-    <div class="texto">
-      <h2>Picolé para todo gosto, até para pintar a língua</h2>
-      <h3>De fruta</h3>
-      <p>Morango, uva, limão, coco, milho verde e groselha.</p>
-      <h3>Cremosos e divertidos</h3>
-      <p>Chocolate branco, leite condensado e Pinta Língua.</p>
-      <p>Os sabores variam conforme a produção.</p>
-      <a class="botao" data-zap="Olá! Quais sabores de picolé vocês têm hoje?" href="https://wa.me/5567992075203" target="_blank" rel="noopener">Perguntar sabores de hoje</a>
-    </div>
-  </section>
-
-  <section class="secao passos" id="como-pedir">
-    <h2 class="centro">Como pedir</h2>
-    <ol>
-      <li><h3>Escolha</h3><p>Selecione o sabor e o tamanho no topo do site.</p></li>
-      <li><h3>Envie</h3><p>O WhatsApp abre com o pedido escrito. É só mandar.</p></li>
-      <li><h3>Combine</h3><p>Confirmamos o valor, a disponibilidade e a retirada ou entrega.</p></li>
-    </ol>
-    <p class="centro"><a class="botao" href="#pedido">Montar meu pedido</a></p>
+    <ul class="palitos" aria-label="Sabores de picolé" tabindex="0">
+{palitos}
+    </ul>
   </section>
 
   <section class="secao volume" id="caixas">
-    <div class="centro">
-      <h2>Para a festa e para o seu balcão</h2>
-      <p>Caixas de 5 e 10 litros, direto de quem fabrica.</p>
-    </div>
-    <div class="par">
-      <article>
-        <img src="/img/caixa-frutas.webp" width="694" height="768" loading="lazy" alt="Caixa aberta de sorvete rosa com calda vermelha">
-        <div>
-          <h3>Festas e encomendas</h3>
-          <p>Diga a data, o número de convidados e os sabores preferidos. Ajudamos a calcular a quantidade.</p>
-          <a class="botao" data-zap="Olá! Quero encomendar sorvete para uma festa. Data: ... Número de convidados: ..." href="https://wa.me/5567992075203" target="_blank" rel="noopener">Encomendar para festa</a>
-        </div>
-      </article>
-      <article>
-        <img src="/img/caixas.webp" width="680" height="776" loading="lazy" alt="Quatro caixas de 10 litros abertas, com sorvetes de cores diferentes">
-        <div>
-          <h3>Seja um revendedor</h3>
-          <p>Compre direto da fábrica e venda no seu comércio. Combinamos as condições de revenda pelo WhatsApp.</p>
-          <a class="botao" data-zap="Olá! Quero saber como revender os sorvetes da Facci." href="https://wa.me/5567992075203" target="_blank" rel="noopener">Falar sobre revenda</a>
-        </div>
-      </article>
-    </div>
+    <h2>Caixa de 5 ou 10 litros, direto de quem fabrica</h2>
+    <article>
+      <img src="/img/caixa-frutas.webp" width="694" height="768" loading="lazy" alt="Caixa aberta de sorvete rosa com calda vermelha">
+      <div>
+        <h3>Para a sua festa</h3>
+        <p>Diga a data, o número de convidados e os sabores preferidos. Ajudamos a calcular a quantidade.</p>
+        <a class="botao" href="{zap('Olá! Quero encomendar sorvete para uma festa. Data: ... Número de convidados: ...')}" {NOVA}>Encomendar para festa</a>
+      </div>
+    </article>
+    <article>
+      <img src="/img/caixas.webp" width="680" height="776" loading="lazy" alt="Quatro caixas de 10 litros abertas, com sorvetes de cores diferentes">
+      <div>
+        <h3>Para o seu balcão</h3>
+        <p>Compre direto da fábrica e venda no seu comércio. Combinamos as condições de revenda pelo WhatsApp.</p>
+        <a class="botao" href="{zap('Olá! Quero saber como revender os sorvetes da Facci.')}" {NOVA}>Falar sobre revenda</a>
+      </div>
+    </article>
   </section>
 
-  <section class="secao duvidas">
-    <h2 class="centro">Dúvidas comuns</h2>
+  <section class="secao duvidas" id="duvidas">
+    <h2>Dúvidas comuns</h2>
     <div>
       <details><summary>Vocês entregam?</summary><p>Sim. Peça pelo WhatsApp ou pelo cardápio de delivery. A taxa e o prazo dependem do seu endereço e são informados antes de você confirmar.</p></details>
       <details><summary>Preciso encomendar as caixas de 5 e 10 litros?</summary><p>Sim, as caixas são feitas sob encomenda. Chame no WhatsApp com a data em mente para combinarmos o prazo.</p></details>
@@ -237,10 +237,10 @@ idx=head('Facci Sorvetes | Sorvete de fabricação própria em Campo Grande, MS'
       <address>Rua Francisco dos Anjos, 1075<br>Pioneiros, Campo Grande, MS<br>CEP 79070-190</address>
       <dl>
         <div><dt>Horário</dt><dd><mark>[preencher]</mark></dd></div>
-        <div><dt>WhatsApp</dt><dd><a href="tel:+5567992075203">(67) 99207-5203</a></dd></div>
-        <div><dt>Redes</dt><dd><a href="https://www.instagram.com/faccisorvetes/" target="_blank" rel="noopener">Instagram</a> e <a href="https://www.facebook.com/faccisorvetes/" target="_blank" rel="noopener">Facebook</a></dd></div>
+        <div><dt>WhatsApp</dt><dd><a href="tel:+{WHATSAPP}">(67) 99207-5203</a></dd></div>
+        <div><dt>Redes</dt><dd><a href="https://www.instagram.com/faccisorvetes/" {NOVA}>Instagram</a> e <a href="https://www.facebook.com/faccisorvetes/" {NOVA}>Facebook</a></dd></div>
       </dl>
-      <a class="botao" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua%20Francisco%20dos%20Anjos%2C%201075%2C%20Pioneiros%2C%20Campo%20Grande%2C%20MS" target="_blank" rel="noopener">Traçar rota</a>
+      <a class="botao" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua%20Francisco%20dos%20Anjos%2C%201075%2C%20Pioneiros%2C%20Campo%20Grande%2C%20MS" {NOVA}>Traçar rota</a>
     </div>
     <div class="mapa" id="mapa">
       <p>O mapa é do Google e usa cookies.</p>
@@ -248,7 +248,7 @@ idx=head('Facci Sorvetes | Sorvete de fabricação própria em Campo Grande, MS'
     </div>
   </section>
 </main>
-<a class="botao fixo" id="fixo" data-zap="Olá! Quero fazer um pedido." href="https://wa.me/5567992075203" target="_blank" rel="noopener" hidden>Pedir no WhatsApp</a>
+<a class="botao fixo" id="fixo" href="#pedido" hidden>Montar pedido</a>
 '''+FOOT
 open(P+'index.html','w').write(idx)
 def legal(slug,t,d,body):
@@ -285,7 +285,7 @@ legal('termos','Termos de Serviço','Condições de uso do site e de pedidos da 
 <h2>Pedidos e preços</h2>
 <p>Preço, sabor disponível, taxa e prazo de entrega são informados antes da confirmação. O pedido vale depois que as duas partes confirmam. Caixas de 5 e 10 litros dependem de encomenda e de data combinada.</p>
 <h2>Fotos e sabores</h2>
-<p>As fotos e a ilustração do topo mostram a aparência aproximada. O produto é artesanal e pode variar em cor e mescla.</p>
+<p>As fotos e as ilustrações de sabores mostram a aparência aproximada. O produto é artesanal e pode variar em cor e mescla.</p>
 <h2>Alergias</h2>
 <p>Informe alergias e intolerâncias antes de confirmar o pedido e peça a lista de ingredientes do sabor.</p>
 <h2>Serviços de terceiros</h2>

@@ -6,7 +6,7 @@
   const salvo = () => { try { return localStorage.getItem('facci-tema'); } catch { return null; } };
   const aplicar = (tema) => {
     raiz.dataset.tema = tema;
-    document.querySelector('meta[name=theme-color]')?.setAttribute('content', tema === 'escuro' ? '#210816' : '#fffdfc');
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content', tema === 'escuro' ? '#0b3540' : '#8fdfea');
     const botao = document.getElementById('tema');
     if (!botao) return;
     const outro = tema === 'escuro' ? 'claro' : 'escuro';

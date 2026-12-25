@@ -11,7 +11,7 @@ def rep(t,a,b,n=1):
 h=open(P+'index.html').read()
 h=re.sub(r'<link rel="preload"[^>]*>\n','',h)
 h=re.sub(r'(src|href)="/(img|css|js)/',r'\1="\2/',h).replace('href="/#','href="#').replace('class="logo" href="/"','class="logo" href="#conteudo"')
-h=rep(h,'</title>','</title>\n<meta name="claude:search" content="Prévia do site de uma sorveteria de fabricação própria em Campo Grande, MS. A pessoa escolhe sabor e tamanho, vê o pote mudar de cor e abre o pedido no WhatsApp. Traz picolés, caixas para festa, revenda, endereço e textos legais.">\n<meta name="robots" content="noindex">')
+h=rep(h,'</title>','</title>\n<meta name="claude:search" content="Prévia do site de uma sorveteria de fabricação própria em Campo Grande, MS. A pessoa escolhe sabor e tamanho, vê as letras de sorvete mudarem de sabor e abre o pedido no WhatsApp. Traz picolés, caixas para festa, revenda, endereço e textos legais.">\n<meta name="robots" content="noindex">')
 h=rep(h,'<a class="pular"','<p class="aviso">Prévia para aprovação. Dados em amarelo ainda serão preenchidos.</p>\n<a class="pular"')
 views=''
 for s in('privacidade','termos','reembolso'):

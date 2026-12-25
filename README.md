@@ -7,8 +7,9 @@ Site estático, sem dependências nem etapa de build. A Vercel publica a raiz do
 
 ## Como editar
 
-- **Textos e páginas:** os arquivos `.html` são gerados. Edite `ferramentas/gerar.py` e rode `python3 ferramentas/gerar.py`.
-- **Sabores, cores e WhatsApp:** início de `js/site.js`. O número e as descrições dos sabores também estão em `ferramentas/gerar.py`.
+- **Textos, sabores, tamanhos, picolés e WhatsApp:** os arquivos `.html` são gerados. Edite `ferramentas/gerar.py` (as listas ficam no início) e rode `python3 ferramentas/gerar.py`.
+- **Cor de um sabor:** depois de gerar o HTML, rode `node ferramentas/texturas.js` para refazer as imagens das cubas, das letras e de compartilhamento.
+- **Letras do topo:** `ferramentas/letras.py` cria o relevo `img/relevo.webp`; `js/massa.js` desenha a mescla dentro dele. Sem WebGL, aparece a imagem pronta `img/letras.webp`.
 - **Tema claro e escuro:** variáveis no início de `css/site.css`; a troca fica em `js/tema.js`.
 - **Prévia para aprovação:** `python3 ferramentas/previa.py` cria a pasta `previa/`, que não é versionada.
 
@@ -22,4 +23,5 @@ Site estático, sem dependências nem etapa de build. A Vercel publica a raiz do
 ## Origem dos materiais
 
 - **Fotos e logo:** recortes de prints do Instagram, do Google e do Facebook da própria loja. Falta confirmar a autorização de uso e trocar pelos originais em alta, com os mesmos nomes, em `img/`.
-- **Fontes:** Shrikhand e Figtree, licença SIL OFL, hospedadas no próprio site.
+- **Cubas e letras de sorvete:** ilustrações geradas pelo próprio projeto, não são fotos.
+- **Fontes:** Bagel Fat One e Figtree, licença SIL OFL, hospedadas no próprio site.
